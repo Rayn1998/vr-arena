@@ -1,0 +1,39 @@
+@use "./components/App/App.scss";
+@use "./components/Header/Header.scss";
+@use "./components/HeroBlock/HeroBlock.scss";
+@use "./components/Features/Features.scss";
+@use "./components/Block/Block.scss";
+@use "./components/Card/Card.scss";
+@use "./components/SectionTitle/SectionTitle.scss";
+
+@font-face {
+  font-family: "exo-2";
+  src: url("./assets/fonts//exo-2/variable/exo-2-cyrillic-ext-wght-normal.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  font-family: "exo-2", sans-serif;
+  font-size: 10px;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+}
+
+body {
+  width: 100%;
+  background-image: url("./assets/images/bg.png");
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: repeat-y;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#root {
+  min-height: 100vh;
+}

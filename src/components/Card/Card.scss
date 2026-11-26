@@ -1,0 +1,48 @@
+.card {
+  min-width: 30rem;
+  height: 20rem;
+  position: relative;
+  padding: 0.3rem;
+  background: #ed263e;
+  clip-path: polygon(6% 0, 94% 0, 100% 12%, 94% 100%, 6% 100%, 0 88%);
+
+  transition: filter 0.3s ease;
+
+  &:hover {
+    filter: drop-shadow(0 10px 8px #ff203f);
+  }
+
+  .card_inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(6% 0, 94% 0, 100% 12%, 94% 100%, 6% 100%, 0 88%);
+
+    background: #101522;
+    // aspect-ratio: 2;
+  }
+
+  .card_inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card_inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to top, rgba(3, 5, 15, 0.95), transparent 70%);
+  }
+
+  .card_info {
+    position: absolute;
+    z-index: 1;
+    bottom: 12px;
+    left: 18px;
+    color: white;
+  }
+}
