@@ -1,5 +1,157 @@
+@use "../../variables" as *;
+
+$button-radius: 2rem;
+
 .heroblock {
   display: flex;
   align-items: center;
-  background-color: rgb(69, 0, 69);
+  height: 50rem;
+
+  .heroblock-textsection {
+    width: 50%;
+    h1,
+    p,
+    span {
+      font-size: 3rem;
+      font-style: italic;
+    }
+
+    .heroblock-vrarena {
+      font-size: 10rem;
+      font-weight: bold;
+      width: fit-content;
+
+      span {
+        font-size: 10rem;
+        color: $red;
+      }
+    }
+
+    .heroblock-city {
+      font-size: 5rem;
+      color: $white;
+      filter: brightness(0.7);
+    }
+
+    .heroblock-description {
+      font-size: 3rem;
+      font-weight: 100;
+      margin-top: 4rem;
+    }
+
+    .heroblock-buttons {
+      display: flex;
+      align-items: center;
+      gap: 5rem;
+
+      .heroblock-button-wrapper {
+        .heroblock-button {
+          cursor: pointer;
+          height: 7rem;
+          width: 35rem;
+          background: none;
+          border: none;
+          border-radius: $button-radius;
+          position: relative;
+          overflow: hidden;
+
+          &:hover {
+            &::before {
+              background: conic-gradient(from 0deg, $blue, $white);
+            }
+
+            &::after {
+              background: $blue;
+            }
+          }
+
+          &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            padding-bottom: 150%;
+            background: conic-gradient(from 0deg, $red, $white);
+            filter: blur(2rem);
+            transform: translate(-50%, -50%);
+            animation: spin 2s linear infinite;
+            transition: all 1s ease;
+          }
+
+          &::after {
+            content: "";
+            position: absolute;
+            inset: 0.3rem;
+            background: $red;
+            border-radius: $button-radius;
+            filter: blur(0.3rem);
+            transition: all 1s ease;
+          }
+
+          .heroblock-order-reflection {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            z-index: 5;
+            background: linear-gradient(
+              to bottom,
+              rgba(255, 255, 255, 0.5),
+              transparent
+            );
+          }
+
+          .heroblock-order-button-text {
+            text-shadow: 0 0 1rem $white;
+          }
+        }
+
+        .heroblock-video-button {
+          height: 7rem;
+          width: 35rem;
+          background: none;
+          border: none;
+          border-radius: $button-radius;
+          position: relative;
+          overflow: hidden;
+          outline: 0.2rem solid $blue;
+
+          &:hover {
+            background-color: $dark-blue;
+          }
+        }
+      }
+
+      span {
+        position: relative;
+        z-index: 1;
+      }
+    }
+  }
+}
+
+.heroblock-image {
+  width: 50%;
+  position: relative;
+  filter: brightness(1.3);
+  z-index: -1;
+
+  .heroblock-image-img {
+    height: auto;
+    width: 150%;
+    position: relative;
+    left: -15rem;
+    top: 1rem;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }

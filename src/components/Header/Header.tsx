@@ -1,12 +1,17 @@
 import logo from "../../assets/images/logo.png";
+import { socialsIcons } from "../../constants";
 
 const Header = () => {
   return (
     <div className="header">
-      <img className="header-logo" src={logo} />
       <section className="header-title-block">
-        <h1 className="header-title">VR-ARENA</h1>
-        <h2>Керчь</h2>
+        <img className="header-logo" src={logo} />
+        <div className="header-title-text">
+          <h1 className="header-title">
+            <span>VR</span>-ARENA
+          </h1>
+          <h2>Керчь</h2>
+        </div>
       </section>
       <ul className="header-menu">
         <li className="header-menu-item">Об арене</li>
@@ -16,9 +21,13 @@ const Header = () => {
         <li className="header-menu-item">Контакты</li>
       </ul>
       <div className="header-contacts">
-        <p>vk</p>
-        <p>tg</p>
-        <p>inst</p>
+        {socialsIcons.map((icon, i) => {
+          return (
+            <div className="header-icon">
+              <img className="header-icon-img" src={icon} alt="socials-icon" />
+            </div>
+          );
+        })}
       </div>
     </div>
   );

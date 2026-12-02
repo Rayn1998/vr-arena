@@ -2,9 +2,14 @@
 @use "./components/Header/Header.scss";
 @use "./components/HeroBlock/HeroBlock.scss";
 @use "./components/Features/Features.scss";
+@use "./components/Features/components/Feature/Feature.scss";
+
 @use "./components/Block/Block.scss";
 @use "./components/Card/Card.scss";
+@use "./components/Media/Media.scss";
 @use "./components/SectionTitle/SectionTitle.scss";
+@use "./components/PolygonCard/PolygonCard.scss";
+@use "./components/Divider/Divider.scss";
 
 @font-face {
   font-family: "exo-2";
@@ -32,6 +37,18 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+
+  &::before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background-color: rgba(0, 0, 0, 0.35);
+  }
 }
 
 #root {

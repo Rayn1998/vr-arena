@@ -3,22 +3,40 @@ import bunker2 from "./assets/images/2.jpg";
 import bunker3 from "./assets/images/3.jpg";
 import bunker4 from "./assets/images/4.jpg";
 
+import media1 from "./assets/images/helmets.jpg";
+import media2 from "./assets/images/helmets2.jpg";
+import media3 from "./assets/images/helmets3.jpg";
+import media4 from "./assets/images/helmets4.jpg";
+
+import feature1 from "./assets/images/people.png";
+import feature2 from "./assets/images/glasses.png";
+import feature3 from "./assets/images/lightning.png";
+import feature4 from "./assets/images/map.png";
+
+import vkIcon from "./assets/icons/vk-logo.png";
+import tgIcon from "./assets/icons/telegram.png";
+import instIcon from "./assets/icons/instagram.png";
+
 export const features = [
   {
     title: "2-10 игроков",
     description: "Играй с друзьями, коллегами или семьёй",
+    icon: feature1,
   },
   {
     title: "Полное погружение",
     description: "Свободное перемещение по арене",
+    icon: feature2,
   },
   {
     title: "Активный отдых",
     description: "Динамичные сценарии и командные миссии",
+    icon: feature3,
   },
   {
     title: "Реальное пространство",
     description: "Большая игровая арена в твоём городе",
+    icon: feature4,
   },
 ];
 
@@ -28,3 +46,33 @@ export const maps = [
   { title: "Мост", numPlayers: "2-10", img: bunker3 },
   { title: "Офис", numPlayers: "2-8", img: bunker4 },
 ];
+
+export const media = [
+  { src: media1, description: "helmets1" },
+  { src: media2, description: "helmets2" },
+  { src: media3, description: "helmets3" },
+  { src: media4, description: "helmets4" },
+];
+
+export const prices = [
+  {
+    title: "30 минут",
+    numPlayers: "До 10 игроков",
+    price: "500 ₽",
+    isRed: false,
+  },
+  {
+    title: "60 минут",
+    numPlayers: "До 10 игроков",
+    price: "900 ₽",
+    isRed: true,
+  },
+  {
+    title: "90 минут",
+    numPlayers: "До 10 игроков",
+    price: "1200 ₽",
+    isRed: false,
+  },
+];
+
+export const socialsIcons = [vkIcon, tgIcon, instIcon];

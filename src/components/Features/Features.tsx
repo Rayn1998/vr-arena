@@ -9,6 +9,7 @@ const Features = () => {
           <Feature
             title={feature.title}
             description={feature.description}
+            image={feature.icon}
             key={i}
           />
         );

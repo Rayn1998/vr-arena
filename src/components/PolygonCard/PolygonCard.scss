@@ -1,0 +1,138 @@
+@use "../../variables" as *;
+
+.polygoncard-glow {
+  min-width: 30rem;
+  height: 20rem;
+  margin: 1rem;
+  filter: drop-shadow(0 0 0.3rem $blue);
+  position: relative;
+  // overflow: visible;
+
+  .polygoncard-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, $dark-blue, $light-blue, $dark-blue);
+    padding: 0.25rem;
+    clip-path: polygon(
+      10% 10%,
+      15% 0,
+      95% 0,
+      100% 10%,
+      90% 90%,
+      85% 100%,
+      5% 100%,
+      0 90%
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .polygoncard-background {
+      width: 100%;
+      height: 100%;
+      background-color: $black_09;
+      filter: blur(1rem) brightness(2);
+      clip-path: polygon(
+        10% 10%,
+        15% 0,
+        95% 0,
+        100% 10%,
+        90% 90%,
+        85% 100%,
+        5% 100%,
+        0 90%
+      );
+      position: absolute;
+      z-index: -1;
+    }
+  }
+}
+
+.polygoncard-popular {
+  position: absolute;
+  top: -2rem;
+  left: 10rem;
+  width: 15rem;
+  height: 3rem;
+  border: 0.1rem solid $red;
+  text-align: center;
+  background-color: $red;
+  border-radius: 10rem;
+  font-size: 2rem;
+  z-index: 5;
+}
+
+.polygoncard-glow-red {
+  min-width: 32rem;
+  height: 22rem;
+  margin: 1rem;
+  filter: drop-shadow(0 0 0.3rem $mid-red);
+  position: relative;
+}
+
+.polygoncard-inner-red {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, $dark-red, $skin-tone, $dark-red);
+  padding: 0.4rem;
+  clip-path: polygon(
+    10% 10%,
+    15% 0,
+    95% 0,
+    100% 10%,
+    90% 90%,
+    85% 100%,
+    5% 100%,
+    0 90%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.polygoncard-background-red {
+  width: 100%;
+  height: 100%;
+  background-color: $black_09;
+  filter: blur(3rem) brightness(2);
+  clip-path: polygon(
+    10% 10%,
+    15% 0,
+    95% 0,
+    100% 10%,
+    90% 90%,
+    85% 100%,
+    5% 100%,
+    0 90%
+  );
+  position: absolute;
+  z-index: -1;
+}
+
+.polygoncard-text {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  left: -3rem;
+  gap: 1rem;
+
+  h2,
+  p {
+    display: inline-block;
+  }
+
+  p {
+    font-size: 1.4rem;
+    font-weight: 100;
+  }
+
+  .polygoncard-title {
+    font-size: 2rem;
+    font-weight: bold;
+  }
+
+  .polygoncard-price {
+    font-size: 4rem;
+    font-weight: bold;
+  }
+}

@@ -1,19 +1,28 @@
 .section-title {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.4rem;
   color: #fff;
   font-weight: 800;
   font-style: italic;
+  position: relative;
+  margin-left: 3rem;
+  margin-bottom: 2rem;
+  margin-top: 1rem;
 }
 
 .section-title::before {
   content: "";
   display: block;
+  position: absolute;
   flex-shrink: 0;
+  top: 0;
+  left: -3rem;
 
   width: 7px;
-  height: 32px;
+  height: 100%;
 
   background: #ed263e;
 
