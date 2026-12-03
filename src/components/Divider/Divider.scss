@@ -1,12 +1,12 @@
 .divider {
-  width: 0.3rem;
-  height: auto;
+  min-width: 0.3rem;
+  min-height: 15rem;
   background: linear-gradient(
     rgba(0, 108, 181, 0.01),
     rgba(0, 108, 181, 1),
     rgba(0, 108, 181, 0.01)
   );
-  transform: skew(-15deg);
+  transform: skew(-12deg);
   filter: brightness(2) drop-shadow(0 0.5rem 0.8rem rgb(0, 153, 255))
     drop-shadow(0 1rem 2rem rgb(0, 153, 255));
 }

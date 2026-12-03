@@ -140,10 +140,11 @@ $button-radius: 2rem;
 
   .heroblock-image-img {
     height: auto;
-    width: 150%;
+    width: 100%;
+    transform: scale(2);
     position: relative;
-    left: -15rem;
-    top: 1rem;
+    left: -10rem;
+    top: 10rem;
   }
 }
 

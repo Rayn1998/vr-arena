@@ -9,7 +9,8 @@
     width: 5rem;
     height: auto;
     object-fit: contain;
-    filter: saturate(0);
+    filter: brightness(0) saturate(100%) invert(20%) sepia(100%) saturate(7000%)
+      hue-rotate(340deg) drop-shadow(0 0 0.5rem $red);
   }
 
   .feature-text-block {

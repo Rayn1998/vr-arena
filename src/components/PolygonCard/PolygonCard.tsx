@@ -7,7 +7,6 @@ interface IPolygonCard {
 
 const PolygonCard = (cardInfo: IPolygonCard) => {
   const { title, numPlayers, price, isRed } = cardInfo;
-  console.log(isRed);
   return (
     <>
       <div className={isRed ? "polygoncard-glow-red " : "polygoncard-glow"}>

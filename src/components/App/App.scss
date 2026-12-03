@@ -1,7 +1,9 @@
 .application {
   max-width: 150rem;
+  width: 100%;
   min-height: 100vh;
-  padding: 0 10rem;
+  padding: 0 5rem;
   box-sizing: border-box;
-  overflow-x: hidden;
+
+  position: relative;
 }

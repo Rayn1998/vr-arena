@@ -1,7 +1,7 @@
-import bunker from "./assets/images/1.jpg";
-import bunker2 from "./assets/images/2.jpg";
-import bunker3 from "./assets/images/3.jpg";
-import bunker4 from "./assets/images/4.jpg";
+import bunker from "./assets/images/bunker.jpg";
+import office from "./assets/images/office.jpg";
+import bridge from "./assets/images/bridge.jpg";
+import container from "./assets/images/container.jpg";
 
 import media1 from "./assets/images/helmets.jpg";
 import media2 from "./assets/images/helmets2.jpg";
@@ -16,6 +16,10 @@ import feature4 from "./assets/images/map.png";
 import vkIcon from "./assets/icons/vk-logo.png";
 import tgIcon from "./assets/icons/telegram.png";
 import instIcon from "./assets/icons/instagram.png";
+
+import contacts1 from "./assets/images/telephone.png";
+import contacts2 from "./assets/images/location.png";
+import contacts3 from "./assets/images/clock.png";
 
 export const features = [
   {
@@ -42,9 +46,9 @@ export const features = [
 
 export const maps = [
   { title: "Бункер", numPlayers: "2-6", img: bunker },
-  { title: "Контейнер", numPlayers: "2-10", img: bunker2 },
-  { title: "Мост", numPlayers: "2-10", img: bunker3 },
-  { title: "Офис", numPlayers: "2-8", img: bunker4 },
+  { title: "Контейнер", numPlayers: "2-10", img: office },
+  { title: "Мост", numPlayers: "2-10", img: bridge },
+  { title: "Офис", numPlayers: "2-8", img: container },
 ];
 
 export const media = [
@@ -75,4 +79,14 @@ export const prices = [
   },
 ];
 
-export const socialsIcons = [vkIcon, tgIcon, instIcon];
+export const socialsIcons = [
+  { icon: vkIcon, link: "https://vk.ru/vrarena_kerch" },
+  { icon: tgIcon, link: "" },
+  { icon: instIcon, link: "" },
+];
+
+export const contactsIcons = [
+  { icon: contacts1, text: "+7 (978) 123-45-67" },
+  { icon: contacts2, text: "Керчь, ул. Ленина, 15" },
+  { icon: contacts3, text: "Ежедневно, 10:00 - 22:00" },
+];

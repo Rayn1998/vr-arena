@@ -6,7 +6,7 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
 
   .header-title-block {
     display: flex;
@@ -14,6 +14,7 @@
     align-items: center;
 
     .header-title-text {
+      min-width: 16rem;
       position: relative;
       top: -3rem;
 
@@ -41,16 +42,22 @@
   }
 
   .header-menu {
+    width: 100%;
+    max-width: 60rem;
     display: flex;
-    justify-content: space-evenly;
-    gap: 5rem;
+    justify-content: space-between;
     z-index: 2;
+    margin: 3rem 4rem 0;
 
     .header-menu-item {
-      font-size: 2rem;
+      font-size: 1.8rem;
       list-style: none;
+      color: $white;
+      filter: brightness(0.75);
       cursor: pointer;
       position: relative;
+      transform: scale(1);
+      transition: transform 0.2s ease-in;
 
       &::before {
         content: "";
@@ -65,6 +72,7 @@
       }
 
       &:hover {
+        transform: scale(1.1);
         &::before {
           transform: scaleX(1);
         }
@@ -74,6 +82,8 @@
 
   .header-contacts {
     display: flex;
+    position: relative;
+    top: 2rem;
     gap: 2rem;
     height: 100%;
     width: fit-content;

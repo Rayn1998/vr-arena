@@ -23,8 +23,16 @@ const Header = () => {
       <div className="header-contacts">
         {socialsIcons.map((icon, i) => {
           return (
-            <div className="header-icon">
-              <img className="header-icon-img" src={icon} alt="socials-icon" />
+            <div
+              className="header-icon"
+              key={i}
+              onClick={() => window.open(icon.link)}
+            >
+              <img
+                className="header-icon-img"
+                src={icon.icon}
+                alt="socials-icon"
+              />
             </div>
           );
         })}
