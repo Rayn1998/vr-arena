@@ -7,3 +7,9 @@
 
   position: relative;
 }
+
+@media screen and (max-width: 1024px) {
+  .application {
+    padding: 0 2rem;
+  }
+}

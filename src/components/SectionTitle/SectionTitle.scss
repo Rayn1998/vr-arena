@@ -26,29 +26,19 @@
 
   background: #ed263e;
 
-  transform: skewX(-20deg);
+  transform: skewX(-12deg);
 
   box-shadow: 0 0 12px rgba(237, 38, 62, 0.5);
 }
 
 .section-title--large {
-  font-size: 36px;
+  font-size: clamp(2.4rem, 3rem, 3.6rem);
 }
 
 .section-title--medium {
-  font-size: 26px;
+  font-size: clamp(2rem, 2.5rem, 3rem);
 }
 
 .section-title--small {
-  font-size: 18px;
-}
-
-@media (max-width: 768px) {
-  .section-title--large {
-    font-size: 27px;
-  }
-
-  .section-title--medium {
-    font-size: 22px;
-  }
+  font-size: 1.8rem;
 }

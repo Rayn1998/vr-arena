@@ -1,5 +1,15 @@
 @use "../../variables" as *;
 
+.header-burger-bar {
+  display: block;
+  width: 6rem;
+  filter: invert(1);
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  cursor: pointer;
+}
+
 .header {
   font-size: 20rem;
   min-height: 4rem;
@@ -9,14 +19,10 @@
   align-items: flex-start;
 
   .header-title-block {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    margin-top: 4rem;
 
     .header-title-text {
       min-width: 16rem;
-      position: relative;
-      top: -3rem;
 
       h1,
       span {
@@ -36,18 +42,37 @@
     }
   }
 
+  .close-icon {
+    display: none;
+    width: 5rem;
+    height: 5rem;
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    filter: invert(1) brightness(0.75);
+    z-index: 10;
+    cursor: pointer;
+
+    &.active {
+      display: flex;
+    }
+  }
+
   .header-logo {
     width: 15rem;
     height: auto;
   }
 
   .header-menu {
-    width: 100%;
-    max-width: 60rem;
-    display: flex;
-    justify-content: space-between;
+    display: none;
+    flex: 1;
+    justify-content: space-evenly;
+    margin-top: 5rem;
     z-index: 2;
-    margin: 3rem 4rem 0;
+
+    &.active {
+      display: flex;
+    }
 
     .header-menu-item {
       font-size: 1.8rem;
@@ -58,6 +83,7 @@
       position: relative;
       transform: scale(1);
       transition: transform 0.2s ease-in;
+      width: fit-content;
 
       &::before {
         content: "";
@@ -81,9 +107,8 @@
   }
 
   .header-contacts {
-    display: flex;
-    position: relative;
-    top: 2rem;
+    margin-top: 4rem;
+    display: none;
     gap: 2rem;
     height: 100%;
     width: fit-content;
@@ -105,6 +130,50 @@
         width: 2.5rem;
         filter: invert(1);
       }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .header {
+    justify-content: flex-start;
+
+    .header-menu {
+      margin: 0;
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      background-color: $black_09;
+      z-index: 5;
+      flex-direction: column;
+
+      .header-menu-item {
+        margin-left: 10%;
+        font-size: 5rem;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 769px) {
+  .header {
+    .header-burger-bar,
+    .close-icon {
+      display: none !important;
+    }
+
+    .header-menu {
+      display: flex !important;
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) {
+  .header {
+    .header-contacts {
+      display: flex;
     }
   }
 }

@@ -1,31 +1,22 @@
 import hero from "../../assets/images/neon_girl_detail.png";
 
 import SectionTitle from "../SectionTitle/SectionTitle";
+import ButtonAnim from "../ButtonAnim/ButtonAnim";
 
 const HeroBlock = () => {
   return (
     <div className="heroblock">
       <section className="heroblock-textsection">
-        <h1 className="heroblock-vrarena">
-          <span>VR</span>-ARENA
+        <h1 className="heroblock-title">
+          <span className="heroblock-title-red">VR</span>-ARENA
         </h1>
         <p className="heroblock-city">Керчь</p>
         <SectionTitle size="large" className="heroblock-description">
           Командные VR-сражения в реальном пространстве
         </SectionTitle>
         <div className="heroblock-buttons">
-          <div className="heroblock-button-wrapper">
-            <button className="heroblock-button">
-              <span className="heroblock-order-button-text">
-                Забронировать игру
-              </span>
-            </button>
-          </div>
-          <div className="heroblock-button-wrapper">
-            <button className="heroblock-video-button">
-              <span>Смотреть видео</span>
-            </button>
-          </div>
+          <ButtonAnim fontSize={20} text="Забронировать игру" animation />
+          <ButtonAnim fontSize={20} text="Смотреть видео" />
         </div>
       </section>
       <section className="heroblock-image">

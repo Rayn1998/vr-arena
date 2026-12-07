@@ -1,0 +1,79 @@
+@use "../../variables" as *;
+
+$button-radius: 2rem;
+
+.button-wrapper {
+  .button {
+    cursor: pointer;
+    height: 7rem;
+    min-width: 35rem;
+    width: 100%;
+    background: none;
+    border: none;
+    border-radius: $button-radius;
+    position: relative;
+    overflow: hidden;
+
+    .button-text {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 1rem $white;
+    }
+  }
+}
+
+.reflection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  z-index: 5;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent);
+}
+
+.fill {
+  outline: 0.2rem solid $blue;
+  background-color: $dark-blue_02;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $dark-blue;
+  }
+}
+
+.animation {
+  &:hover {
+    &::before {
+      background: conic-gradient(from 0deg, $blue, $white);
+    }
+
+    &::after {
+      background: $blue;
+    }
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    padding-bottom: 150%;
+    background: conic-gradient(from 0deg, $red, $white);
+    filter: blur(2rem);
+    transform: translate(-50%, -50%);
+    animation: spin 2s linear infinite;
+    transition: all 1s ease;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.3rem;
+    background: $red;
+    border-radius: $button-radius;
+    filter: blur(0.3rem);
+    transition: all 1s ease;
+  }
+}

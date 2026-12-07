@@ -1,18 +1,19 @@
 @use "./components/App/App.scss";
-@use "./components/Header/Header.scss";
-@use "./components/HeroBlock/HeroBlock.scss";
+@use "./components/Block/Block.scss";
+@use "./components/ButtonAnim/ButtonAnim.scss";
+@use "./components/Card/Card.scss";
+@use "./components/ContactBlock/ContactBlock.scss";
+@use "./components/Divider/Divider.scss";
 @use "./components/Features/Features.scss";
 @use "./components/Features/components/Feature/Feature.scss";
-
-@use "./components/Block/Block.scss";
-@use "./components/Card/Card.scss";
-@use "./components/Media/Media.scss";
-@use "./components/SectionTitle/SectionTitle.scss";
-@use "./components/PolygonCard/PolygonCard.scss";
-@use "./components/Divider/Divider.scss";
-@use "./components/HolidaysCard/HolidaysCard.scss";
-@use "./components/ContactBlock/ContactBlock.scss";
 @use "./components/Footer/Footer.scss";
+@use "./components/GameSignUpBlock/GameSignUpBlock.scss";
+@use "./components/Header/Header.scss";
+@use "./components/HeroBlock/HeroBlock.scss";
+@use "./components/HolidaysCard/HolidaysCard.scss";
+@use "./components/Media/Media.scss";
+@use "./components/PolygonCard/PolygonCard.scss";
+@use "./components/SectionTitle/SectionTitle.scss";
 
 @font-face {
   font-family: "exo-2";
@@ -41,7 +42,6 @@ body {
   flex-direction: column;
   align-items: center;
   position: relative;
-  overflow-x: hidden;
 
   &::before {
     position: absolute;
@@ -77,4 +77,5 @@ body {
   width: 100vw;
   display: flex;
   justify-content: center;
+  overflow-x: hidden;
 }

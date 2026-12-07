@@ -1,40 +1,48 @@
 @use "../../variables" as *;
 
 .holidaysCard {
-  min-height: 15rem;
-  height: 100%;
-  max-width: 20rem;
+  width: 100%;
+  outline: 0.3rem solid $blue;
+  border-radius: 1rem;
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4rem 0;
+  padding: 1rem 4rem;
+  box-sizing: border-box;
+  gap: 1rem;
 
   .holidaysCard-title-block {
     display: flex;
-    align-items: center;
-    justify-content: space-evenly;
+    gap: 3rem;
 
     .holidaysCard-title-image {
-      width: 5rem;
+      max-width: 5rem;
+      object-fit: contain;
       filter: brightness(0) saturate(100%) invert(20%) sepia(100%)
         saturate(7000%) hue-rotate(340deg) drop-shadow(0 0 0.5rem $red);
     }
 
-    .holidaysCard-title-text-wrapper {
+    .holidaysCard-title {
       display: flex;
       flex-direction: column;
+      gap: 1rem;
+
+      .holidaysCard-description {
+        font-size: 1.4rem;
+        filter: brightness(0.6);
+      }
+
       .holidaysCard-title-text {
         font-size: 2rem;
       }
     }
   }
-  .holidaysCard-description {
-    font-size: 1.4rem;
-    filter: brightness(0.6);
-  }
 
   .holidaysCard-more-button {
     cursor: pointer;
     background: none;
+    min-width: 30rem;
     height: 4rem;
     border: none;
     outline: 0.2rem solid $red;
@@ -67,6 +75,21 @@
 
     &:active {
       transform: scale(1.05);
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .holidaysCard {
+    flex-direction: column;
+    gap: 3rem;
+
+    .holidaysCard-title-block {
+      width: 100%;
+    }
+
+    .holidaysCard-more-button {
+      width: 100%;
     }
   }
 }

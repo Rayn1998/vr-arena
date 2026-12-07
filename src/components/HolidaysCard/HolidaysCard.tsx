@@ -12,14 +12,13 @@ const HolidaysCard = () => {
           src={giftIcon}
           alt="gift image"
         />
-        <div className="holidaysCard-title-text-wrapper">
-          <p className="holidaysCard-title-text">Праздники</p>
-          <p className="holidaysCard-title-text">и мероприятия</p>
+        <div className="holidaysCard-title">
+          <p className="holidaysCard-title-text">Праздники и мероприятия</p>
+          <p className="holidaysCard-description">
+            Дни рождения, корпоративы, встречи с друзьями
+          </p>
         </div>
       </div>
-      <p className="holidaysCard-description">
-        Дни рождения, корпоративы, встречи с друзьями
-      </p>
       <button
         className="holidaysCard-more-button"
         onMouseEnter={() => setButtonClicked(true)}
