@@ -1,14 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="loading">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vr-arena/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>vr-arena</title>
-    <script type="module" crossorigin src="/vr-arena/assets/index-DJ4pJkmB.js"></script>
-    <link rel="stylesheet" crossorigin href="/vr-arena/assets/index-BlIm-d2R.css">
+    <style>html.loading,body.loading{height:100%;overflow:hidden}#loader{--red:#ff123c;--blue:#064bff;--white:#eaf2ff;z-index:9999;color:var(--white);background:radial-gradient(circle,#0028ff38,#0000 45%),radial-gradient(circle at 20% 20%,#ff00321a,#0000 35%),#050611;justify-content:center;align-items:center;display:flex;position:fixed;inset:0;overflow:hidden}.loader-content{aspect-ratio:1;place-items:center;width:min(85vw,420px);display:grid;position:relative}.loader-ring{background:repeating-conic-gradient(from 0deg, var(--red) 0deg 3deg, transparent 3deg 10deg, var(--blue) 10deg 13deg, transparent 13deg 20deg);filter:drop-shadow(0 0 8px var(--blue)) drop-shadow(0 0 12px var(--red));border-radius:50%;animation:18s linear infinite rotate-ring;position:absolute;inset:0;-webkit-mask:radial-gradient(circle,#0000 63%,#000 64% 69%,#0000 70%);mask:radial-gradient(circle,#0000 63%,#000 64% 69%,#0000 70%)}.loader-sweep{background:conic-gradient(from 0deg, transparent 0deg, transparent 280deg, var(--red) 315deg, white 325deg, var(--blue) 340deg, transparent 360deg);filter:blur(2px) drop-shadow(0 0 8px var(--blue));border-radius:50%;animation:4s linear infinite rotate-ring;position:absolute;inset:3%;-webkit-mask:radial-gradient(circle,#0000 68%,#000 69% 69.7%,#0000 70%);mask:radial-gradient(circle,#0000 68%,#000 69% 69.7%,#0000 70%)}.loader-center{z-index:2;flex-direction:column;align-items:center;gap:22px;display:flex;position:relative}.loader-logo{letter-spacing:5px;color:var(--white);text-shadow:0 0 15px #0050ffb3;margin:0;font-size:clamp(25px,7vw,42px);font-weight:600}.loader-logo span{color:var(--red);text-shadow:0 0 15px var(--red);font-size:clamp(25px,7vw,42px)}.vr-icon{border:3px solid var(--white);border-top-color:var(--red);border-bottom-color:var(--blue);width:100px;height:48px;box-shadow:0 0 12px var(--red), 0 0 20px var(--blue), inset 0 0 15px #0050ff4d;border-radius:15px 15px 22px 22px;position:relative}.vr-icon:before,.vr-icon:after{content:"";border:2px solid var(--red);width:8px;height:20px;position:absolute;top:10px}.vr-icon:before{border-radius:5px 0 0 5px;left:-11px}.vr-icon:after{border-color:var(--blue);border-radius:0 5px 5px 0;right:-11px}.loader-caption{letter-spacing:7px;color:#9ebaff;text-shadow:0 0 10px var(--blue);font-size:11px}.loader-dots i{font-style:normal;animation:1.2s infinite blink}.loader-dots i:nth-child(2){animation-delay:.2s}.loader-dots i:nth-child(3){animation-delay:.4s}@keyframes rotate-ring{to{transform:rotate(360deg)}}@keyframes blink{0%,to{opacity:.15}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.loader-ring,.loader-sweep,.loader-dots i{animation:none}}</style>
+    <script type="module" crossorigin src="/vr-arena/assets/index-LS67vqUK.js"></script>
+    <link rel="stylesheet" crossorigin href="/vr-arena/assets/index-UW9xVHKq.css">
   </head>
   <body>
+    <div id="loader">
+      <div class="loader-content">
+        <div class="loader-ring">
+          <div class="loader-ring-inner"></div>
+          <div class="loader-sweep"></div>
+        </div>
+
+        <div class="loader-center">
+          <div class="vr-icon">
+            <div class="vr-icon-lens"></div>
+          </div>
+
+          <h1 class="loader-logo"><span>VR-</span>ARENA</h1>
+
+          <div class="loader-caption">
+            ЗАГРУЗКА
+            <span class="loader-dots">
+              <i>.</i>
+              <i>.</i>
+              <i>.</i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
   </body>
 </html>
