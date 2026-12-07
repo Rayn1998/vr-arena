@@ -1,7 +1,6 @@
 @use "../../variables" as *;
 
 .footer {
-  height: 8rem;
   display: flex;
   justify-content: space-between;
   border-top: 0.2rem solid $blue-dark;
@@ -66,8 +65,13 @@
   .footer {
     flex-direction: column;
     gap: 2rem;
+  }
+}
 
+@media screen and (max-width: 420px) {
+  .footer {
     .footer-menu {
+      height: auto;
       flex-direction: column;
     }
   }

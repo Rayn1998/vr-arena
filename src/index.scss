@@ -25,6 +25,9 @@
 }
 
 * {
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   font-family: "exo-2", sans-serif;
   font-size: 10px;
   margin: 0;
@@ -35,6 +38,7 @@
 body {
   width: 100vw;
   background-image: url("./assets/images/bg.png");
+  background-color: black;
   background-size: 100% auto;
   background-position: top center;
   background-repeat: repeat-y;
@@ -77,5 +81,5 @@ body {
   width: 100vw;
   display: flex;
   justify-content: center;
-  overflow-x: hidden;
+  overflow: hidden;
 }

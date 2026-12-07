@@ -1,12 +1,245 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="loading">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>vr-arena</title>
+    <style>
+      html.loading,
+      body.loading {
+        overflow: hidden;
+        height: 100%;
+      }
+
+      #loader {
+        --red: #ff123c;
+        --blue: #064bff;
+        --white: #eaf2ff;
+
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at center,
+            rgba(0, 40, 255, 0.22),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 0, 50, 0.1),
+            transparent 35%
+          ),
+          #050611;
+
+        color: var(--white);
+      }
+
+      .loader-content {
+        position: relative;
+        width: min(85vw, 420px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      .loader-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+
+        background: repeating-conic-gradient(
+          from 0deg,
+          var(--red) 0deg 3deg,
+          transparent 3deg 10deg,
+          var(--blue) 10deg 13deg,
+          transparent 13deg 20deg
+        );
+
+        mask: radial-gradient(
+          circle,
+          transparent 63%,
+          black 64% 69%,
+          transparent 70%
+        );
+
+        animation: rotate-ring 18s linear infinite;
+
+        filter: drop-shadow(0 0 8px var(--blue))
+          drop-shadow(0 0 12px var(--red));
+      }
+
+      .loader-sweep {
+        position: absolute;
+        inset: 3%;
+        border-radius: 50%;
+
+        background: conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          transparent 280deg,
+          var(--red) 315deg,
+          white 325deg,
+          var(--blue) 340deg,
+          transparent 360deg
+        );
+
+        mask: radial-gradient(
+          circle,
+          transparent 68%,
+          black 69% 69.7%,
+          transparent 70%
+        );
+
+        filter: blur(2px) drop-shadow(0 0 8px var(--blue));
+
+        animation: rotate-ring 4s linear infinite;
+      }
+
+      .loader-center {
+        position: relative;
+        z-index: 2;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .loader-logo {
+        margin: 0;
+        font-size: clamp(25px, 7vw, 42px);
+        font-weight: 600;
+        letter-spacing: 5px;
+
+        color: var(--white);
+
+        text-shadow: 0 0 15px rgba(0, 80, 255, 0.7);
+
+        span {
+          font-size: clamp(25px, 7vw, 42px);
+          color: var(--red);
+          text-shadow: 0 0 15px var(--red);
+        }
+      }
+
+      .vr-icon {
+        position: relative;
+        width: 100px;
+        height: 48px;
+
+        border: 3px solid var(--white);
+        border-radius: 15px 15px 22px 22px;
+
+        border-top-color: var(--red);
+        border-bottom-color: var(--blue);
+
+        box-shadow:
+          0 0 12px var(--red),
+          0 0 20px var(--blue),
+          inset 0 0 15px rgba(0, 80, 255, 0.3);
+
+        &::before,
+        &::after {
+          content: "";
+          position: absolute;
+          top: 10px;
+          width: 8px;
+          height: 20px;
+          border: 2px solid var(--red);
+        }
+
+        &::before {
+          left: -11px;
+          border-radius: 5px 0 0 5px;
+        }
+
+        &::after {
+          right: -11px;
+          border-color: var(--blue);
+          border-radius: 0 5px 5px 0;
+        }
+      }
+
+      .loader-caption {
+        font-size: 11px;
+        letter-spacing: 7px;
+        color: #9ebaff;
+        text-shadow: 0 0 10px var(--blue);
+      }
+
+      .loader-dots i {
+        font-style: normal;
+        animation: blink 1.2s infinite;
+
+        &:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+
+        &:nth-child(3) {
+          animation-delay: 0.4s;
+        }
+      }
+
+      @keyframes rotate-ring {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 0.15;
+        }
+
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loader-ring,
+        .loader-sweep,
+        .loader-dots i {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="loader">
+      <div class="loader-content">
+        <div class="loader-ring">
+          <div class="loader-ring-inner"></div>
+          <div class="loader-sweep"></div>
+        </div>
+
+        <div class="loader-center">
+          <div class="vr-icon">
+            <div class="vr-icon-lens"></div>
+          </div>
+
+          <h1 class="loader-logo"><span>VR-</span>ARENA</h1>
+
+          <div class="loader-caption">
+            ЗАГРУЗКА
+            <span class="loader-dots">
+              <i>.</i>
+              <i>.</i>
+              <i>.</i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

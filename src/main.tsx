@@ -8,3 +8,20 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+
+window.addEventListener("load", async () => {
+  await document.fonts.ready;
+
+  const preloader = document.getElementById("loader");
+
+  if (preloader) {
+    preloader.classList.add("hidden");
+
+    setTimeout(() => {
+      preloader.remove();
+
+      document.documentElement.classList.remove("loading");
+      document.body.classList.remove("loading");
+    }, 2000);
+  }
+});

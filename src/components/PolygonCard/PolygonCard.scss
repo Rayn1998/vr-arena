@@ -2,7 +2,7 @@
 
 .polygoncard-glow {
   width: 100%;
-  min-width: 25rem;
+  min-width: 15rem;
   height: 20rem;
   margin: 1rem;
   filter: drop-shadow(0 0 0.3rem $blue);
@@ -197,6 +197,20 @@
 
     .polygoncard-title {
       font-size: 4rem;
+    }
+  }
+}
+
+@media screen and (max-width: 390px) {
+  .polygoncard-text {
+    width: 50%;
+
+    p {
+      font-size: 1.5rem;
+    }
+
+    .polygoncard-title {
+      font-size: 2rem;
     }
   }
 }

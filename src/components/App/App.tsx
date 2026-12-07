@@ -22,6 +22,7 @@ import Divider from "../Divider/Divider";
 const App = () => {
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [isTablet, setIsTablet] = useState<boolean>(false);
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 769) {
@@ -43,6 +44,23 @@ const App = () => {
 
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  // useEffect(() => {
+  //   const finishLoading = async () => {
+  //     await document.fonts.ready;
+  //     setIsLoading(false);
+  //   };
+
+  //   if (document.readyState === "complete") {
+  //     finishLoading();
+  //   } else {
+  //     window.addEventListener("load", finishLoading, { once: true });
+  //   }
+
+  //   return () => {
+  //     window.removeEventListener("load", finishLoading);
+  //   };
+  // }, []);
   return (
     <div className="application">
       <Header />
